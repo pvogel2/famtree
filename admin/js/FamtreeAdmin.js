@@ -259,11 +259,10 @@ export default class Famtree {
     let doCancel = false;
     try {
       const { persons, relations } = await this.gedcomImporter.import();
-
+console.log('0', structuredClone(relations));
       const idMap = {};
       const ps = [];
-      const idUpdatedMap = {};
-
+      
       let autoUpdate = false;
       let importAction = GedcomImporter.MODE_ADD;
       let autoAction = GedcomImporter.MODE_ADD;
@@ -316,8 +315,16 @@ export default class Famtree {
         // set the old id for the new person imported with replace mode, so the client can update the existing person instead of creating a new one
         if (importAction === GedcomImporter.MODE_REPLACE) {
           // update imported relations with new id setting
-          for (const r of relations) {
+          // console.log('linked', p);
+          /* for (const r of relations) {
             r.replaceId(p.id, known.id);
+          }*/
+          for (const rId of p.relations) {
+            if (relations[rId]) {
+              relations[rId].replaceId(p.id, known.id);
+            } else {
+              console.warn('did not find relation for linked rleation', rId);
+            }
           }
           p.id = known.id;
         }
