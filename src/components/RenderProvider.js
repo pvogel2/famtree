@@ -21,7 +21,7 @@ function RenderProvider(props) {
     });
 
     newRenderer.setupLightsDone = true;
-    newRenderer.addAxes(3);
+    //newRenderer.addAxes(3);
 
     const ambientLight = new AmbientLight( 0xFFFFFF, 1 );
     const directionalLight = new DirectionalLight(0xFFFFFF, 2);
