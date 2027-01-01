@@ -10,14 +10,14 @@ function RenderProvider(props) {
   const rendererId = `${instanceId}renderer`;
 
   useEffect(() => {
-    if (renderer || !rendererId) return;
+    if (renderer || !rendererId || !renderTarget.current) return;
 
     const newRenderer = new Renderer({
       fov: 45,
       cameraNear: 0.01,
       cameraFar: 5000,
       control: true,
-      parentSelector: `#${rendererId}`,
+      parentElement: renderTarget.current,
     });
 
     newRenderer.setupLightsDone = true;

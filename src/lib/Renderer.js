@@ -51,10 +51,9 @@ export class Renderer {
     this.res = "/obj/";
 
     // setup the three szene
-    this.parent = document.querySelector( config.parentSelector ? config.parentSelector : "#threejs-container" );
+    this.parent = config.parentElement || document.querySelector( config.parentSelector ? config.parentSelector : "#threejs-container" );
     if (!this.parent) {
-      console.log('could not find parent, exit here');
-      return;
+      throw new Error('Renderer parent element not found.');
     }
     this.three.scene = new Scene();
     this._calcDimensions();
