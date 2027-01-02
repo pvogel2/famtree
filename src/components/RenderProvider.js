@@ -33,6 +33,16 @@ function RenderProvider(props) {
     setRenderer(newRenderer);
   }, [renderer, rendererId]);
 
+  // The editor iframe may finish laying out the canvas after the renderer is created.
+  useEffect(() => {
+    if (!renderer || !renderTarget.current) return;
+
+    const targetWindow = renderTarget.current.ownerDocument.defaultView;
+    const frameId = targetWindow.requestAnimationFrame(() => renderer.onWindowResize());
+
+    return () => targetWindow.cancelAnimationFrame(frameId);
+  }, [renderer]);
+
   const style = {left: 0, top: 0, bottom: 0, right: 0, position: 'absolute'};
 
   return (<RenderContext.Provider value={ { renderer, renderTarget } }>

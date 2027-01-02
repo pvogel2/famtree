@@ -3,8 +3,8 @@ Contributors:      pvogel2
 Tags:              family tree, family history, block
 Requires at least: 6.3
 Requires PHP:      7.0 
-Tested up to:      6.9
-Stable tag:        1.5.1
+Tested up to:      7.2
+Stable tag:        1.6.0
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
